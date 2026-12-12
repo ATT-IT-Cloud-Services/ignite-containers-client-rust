@@ -4571,6 +4571,36 @@ impl Client {
     }
 
     /// Escape hatch for endpoints that are added before this client is regenerated.
+    pub async fn get_network_policy(&self) -> Result<serde_json::Value, Error> {
+        self.send(Method::GET, "/api/v1/network-policy", None).await
+    }
+
+    pub async fn set_network_policy(
+        &self,
+        policy: &serde_json::Value,
+    ) -> Result<serde_json::Value, Error> {
+        self.send(Method::PUT, "/api/v1/network-policy", Some(policy))
+            .await
+    }
+
+    pub async fn publish_connect_document(
+        &self,
+        document: &serde_json::Value,
+    ) -> Result<serde_json::Value, Error> {
+        self.send(Method::POST, "/api/v1/ignite/connect", Some(document))
+            .await
+    }
+
+    pub async fn redeem_connect_token(&self, token: &str) -> Result<serde_json::Value, Error> {
+        let body = serde_json::json!({});
+        self.send(
+            Method::POST,
+            &format!("/api/v1/ignite/connect/{token}/redeem"),
+            Some(&body),
+        )
+        .await
+    }
+
     pub async fn request<T: DeserializeOwned>(
         &self,
         method: &str,
