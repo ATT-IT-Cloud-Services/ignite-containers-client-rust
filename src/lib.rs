@@ -351,6 +351,8 @@ pub struct ProxyNode {
     pub node_id: NodeId,
     pub admin_url: String,
     pub bind_ip: String,
+    #[serde(default)]
+    pub bind_ipv6: Option<String>,
     pub enabled: bool,
     pub created_at: chrono::DateTime<chrono::Utc>,
     pub updated_at: chrono::DateTime<chrono::Utc>,
@@ -360,6 +362,8 @@ pub struct ProxyNode {
 pub struct UpsertProxyNode {
     pub admin_url: String,
     pub bind_ip: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bind_ipv6: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
 }
